@@ -34,7 +34,9 @@ jobs:
         env:
           URL: ${{ format(env.COMMIT_URL, matrix.owner, matrix.repo) }}
         run: |
-          sha=$(curl -L "$URL" | jq -r '.sha')
+          json=$(curl -L "$URL")
+          sha=$(echo "$json" | jq -r '.sha')
+          [ "$sha" == "null" ] && echo "$json"
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
 
       - name: Check commit hash
